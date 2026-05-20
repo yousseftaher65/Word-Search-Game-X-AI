@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "925964674267",
+    "project_id": "word-quest-52cf6",
+    "storage_bucket": "word-quest-52cf6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:925964674267:android:d00df5c9f2388b99dc98fe",
+        "android_client_info": {
+          "package_name": "com.example.word_search_game_with_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBF5eBV_VlrjQmXu7hQaydiH_G3-uDpVHY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
