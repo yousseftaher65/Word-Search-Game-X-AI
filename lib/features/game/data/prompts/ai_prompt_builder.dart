@@ -38,7 +38,7 @@ abstract final class AiPromptBuilder {
 
 قاعدة الفئة:
 - عنوان عرض قصير، 2-4 كلمات، يصف الموضوع.
-- يجب ألا يكون مطابقاً لـ "$topic".
+- يجب أن يكون مطابقاً لـ "$topic".
 
 قواعد الإخراج:
 - أرجع كائن JSON صالح فقط.
@@ -86,7 +86,7 @@ DIFFICULTY RULES:
 
 CATEGORY RULE:
 - A short display title, 2–4 words, describing the theme.
-- Must NOT be identical to "$topic".
+- Must be identical to "$topic".
 
 OUTPUT RULES:
 - Return ONLY a valid JSON object.
