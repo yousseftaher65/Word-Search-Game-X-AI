@@ -3,6 +3,7 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import '../core/env/envied.dart';
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
@@ -49,20 +50,20 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBF5eBV_VlrjQmXu7hQaydiH_G3-uDpVHY',
-    appId: '1:925964674267:android:d00df5c9f2388b99dc98fe',
-    messagingSenderId: '925964674267',
-    projectId: 'word-quest-52cf6',
-    storageBucket: 'word-quest-52cf6.firebasestorage.app',
+  static final FirebaseOptions android = FirebaseOptions(
+    apiKey: EnviedConfig.firebaseApiKeyAndroid,
+    appId: EnviedConfig.firebaseAppIdAndroid,
+    messagingSenderId: EnviedConfig.firebaseMessagingSenderId,
+    projectId: EnviedConfig.firebaseProjectId,
+    storageBucket: EnviedConfig.firebaseStorageBucket,
   );
 
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCa_hQct0gXSU8JQm3ckGsvChbUvMg1TjQ',
-    appId: '1:925964674267:ios:6bfbe01ace0a109edc98fe',
-    messagingSenderId: '925964674267',
-    projectId: 'word-quest-52cf6',
-    storageBucket: 'word-quest-52cf6.firebasestorage.app',
-    iosBundleId: 'com.example.wordSearchGameWithAi',
+  static final FirebaseOptions ios = FirebaseOptions(
+    apiKey: EnviedConfig.firebaseApiKeyIos,
+    appId: EnviedConfig.firebaseAppIdIos,
+    messagingSenderId: EnviedConfig.firebaseMessagingSenderId,
+    projectId: EnviedConfig.firebaseProjectId,
+    storageBucket: EnviedConfig.firebaseStorageBucket,
+    iosBundleId: EnviedConfig.firebaseIosBundleId,
   );
 }

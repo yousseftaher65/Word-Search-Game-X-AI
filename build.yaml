@@ -1,0 +1,9 @@
+targets:
+  $default:
+    sources:
+      - $package$
+      - lib/**
+      - .env*
+      - .env/**
+      - "pubspec.yaml" # 👈 Add this line to fix the error
+      - assets/** # Include your assets folder path if needed
