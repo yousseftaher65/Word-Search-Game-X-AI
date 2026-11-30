@@ -1,6 +1,6 @@
 /// Firebase AI generation settings for puzzle creation.
 abstract final class AiConfig {
-  static const String modelName = 'gemini-3.5-flash';
+  static const String modelName = 'gemini-3.5-flash-lite';
 
   static const Duration requestTimeout = Duration(seconds: 30);
   static const int maxTransientAttempts = 2;

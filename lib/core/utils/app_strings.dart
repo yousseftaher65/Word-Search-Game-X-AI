@@ -48,6 +48,7 @@ abstract class AppStrings {
   static const String gameCategoryLabel = 'CURRENT CATEGORY';
   static const String gameFallbackCategory = 'Word Puzzle';
   static const String gameAiCluesTitle = 'AI Generated Clues';
+  static const String gameSolvePuzzle = 'Solve puzzle';
   static const String gameLettersSuffix = 'LETTERS';
   static const String gamePuzzleComplete = 'Puzzle Complete!';
 

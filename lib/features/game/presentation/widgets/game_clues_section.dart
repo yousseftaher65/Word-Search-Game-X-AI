@@ -12,11 +12,13 @@ class GameCluesSection extends StatelessWidget {
   const GameCluesSection({
     required this.clues,
     required this.scrollable,
+    required this.onSolve,
     super.key,
   });
 
   final List<ClueEntity> clues;
   final bool scrollable;
+  final VoidCallback onSolve;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,16 @@ class GameCluesSection extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
-            Text(AppStrings.gameAiCluesTitle, style: AppTextStyles.titleMd),
+            Expanded(
+              child: Text(
+                AppStrings.gameAiCluesTitle,
+                style: AppTextStyles.titleMd,
+              ),
+            ),
+            TextButton(
+              onPressed: onSolve,
+              child: const Text(AppStrings.gameSolvePuzzle),
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.md),
