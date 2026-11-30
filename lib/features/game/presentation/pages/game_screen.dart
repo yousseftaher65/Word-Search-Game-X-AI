@@ -75,6 +75,15 @@ class GameScreen extends StatelessWidget {
                     child: GameCluesSection(
                       clues: state.displayClues,
                       scrollable: !isDragging,
+                      onSolve: () {
+                        if (!context.read<GameCubit>().solvePuzzle()) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(AppStrings.errorInvalidGrid),
+                            ),
+                          );
+                        }
+                      },
                     ),
                   ),
                 ),

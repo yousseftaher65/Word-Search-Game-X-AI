@@ -90,4 +90,44 @@ void main() {
 
     await cubit.close();
   });
+
+  test('solves all generated words and marks their grid paths', () async {
+    final GameCubit cubit = GameCubit(useCase);
+    await cubit.loadGame(topic: session.topic);
+
+    expect(cubit.solvePuzzle(), isTrue);
+
+    expect(cubit.state.isCompleted, isTrue);
+    expect(cubit.state.foundWords, contains('DART'));
+    expect(cubit.state.clues.single.isFound, isTrue);
+    expect(cubit.state.cells.take(4).every((cell) => cell.isMatched), isTrue);
+
+    await cubit.close();
+  });
+
+  test('does not complete a puzzle when a target word is missing', () async {
+    final GameCubit cubit = GameCubit(useCase);
+    cubit.loadSession(
+      const GameSessionEntity(
+        topic: 'Broken puzzle',
+        category: 'Test',
+        gridSize: 2,
+        gridLetters: <String>['A', 'B', 'C', 'D'],
+        clues: <ClueEntity>[
+          ClueEntity(
+            word: 'MISSING',
+            description: 'Not in the grid.',
+            letterCount: 7,
+          ),
+        ],
+        startingEnergy: 0,
+      ),
+    );
+
+    expect(cubit.solvePuzzle(), isFalse);
+    expect(cubit.state.isCompleted, isFalse);
+    expect(cubit.state.clues.single.isFound, isFalse);
+
+    await cubit.close();
+  });
 }

@@ -5,13 +5,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/cell_entity.dart';
 import '../../domain/entities/clue_entity.dart';
 import '../../domain/entities/game_session_entity.dart';
+import '../../domain/services/word_search_solver.dart';
 import '../../domain/usecases/get_initial_game_session_use_case.dart';
 import 'game_state.dart';
 
 class GameCubit extends Cubit<GameState> {
-  GameCubit(this._getInitialGameSessionUseCase) : super(const GameState());
+  GameCubit(
+    this._getInitialGameSessionUseCase, {
+    WordSearchSolver solver = const WordSearchSolver(),
+  }) : _solver = solver,
+       super(const GameState());
 
   final GetInitialGameSessionUseCase _getInitialGameSessionUseCase;
+  final WordSearchSolver _solver;
   Timer? _timer;
 
   Future<void> loadGame({required String topic}) async {
@@ -109,6 +115,54 @@ class GameCubit extends Cubit<GameState> {
 
   void dismissFoundWordBanner() {
     emit(state.copyWith(clearLastFoundWord: true));
+  }
+
+  bool solvePuzzle() {
+    if (state.clues.isEmpty) {
+      return false;
+    }
+
+    final List<String> grid = state.cells
+        .map((CellEntity cell) => cell.letter)
+        .toList();
+    final List<CellEntity> updatedCells = List<CellEntity>.from(state.cells);
+    final List<ClueEntity> updatedClues = <ClueEntity>[];
+    final List<String> foundWords = List<String>.from(state.foundWords);
+
+    for (final ClueEntity clue in state.clues) {
+      final List<int>? path = _solver.findWordPath(
+        grid: grid,
+        gridSize: state.gridSize,
+        word: clue.word,
+      );
+      if (path == null) {
+        return false;
+      }
+
+      for (final int index in path) {
+        updatedCells[index] = updatedCells[index].copyWith(
+          isSelected: false,
+          isMatched: true,
+          matchedColorIndex: clue.colorIndex,
+        );
+      }
+      updatedClues.add(clue.copyWith(isFound: true, pathIndices: path));
+      if (!foundWords.contains(clue.word)) {
+        foundWords.add(clue.word);
+      }
+    }
+
+    emit(
+      state.copyWith(
+        cells: updatedCells,
+        clues: updatedClues,
+        foundWords: foundWords,
+        currentSelection: const <int>[],
+        clearStartIndex: true,
+        clearLastFoundWord: true,
+      ),
+    );
+    return true;
   }
 
   @override

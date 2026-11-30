@@ -46,3 +46,7 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+
+# Envied
+lib/core/env/.env
+lib/core/env/envied.g.dart

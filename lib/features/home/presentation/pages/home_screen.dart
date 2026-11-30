@@ -50,112 +50,128 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final EdgeInsets pagePadding = AppResponsive.pagePadding(context);
 
-    return Scaffold(
-      backgroundColor: AppColors.surface,
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: Stack(
-          children: [
-            const BackgroundGlowEffect(),
-            Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: pagePadding.copyWith(bottom: 128),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: AppResponsive.spacing(context, AppSpacing.xl),
-                        ),
-                        const _HomeHeader(),
-                        SizedBox(
-                          height: AppResponsive.spacing(
-                            context,
-                            AppSpacing.xxxl,
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        backgroundColor: AppColors.surface,
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: Stack(
+            children: [
+              const BackgroundGlowEffect(),
+              Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: pagePadding.copyWith(bottom: 128),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: AppResponsive.spacing(
+                              context,
+                              AppSpacing.xl,
+                            ),
                           ),
-                        ),
-                        RichText(
-                          text: TextSpan(
-                            style: AppTextStyles.displayLg,
-                            children: const [
-                              TextSpan(text: "What's your\n"),
-                              TextSpan(
-                                text: 'Quest?',
-                                style: TextStyle(color: AppColors.primary),
-                              ),
-                            ],
+                          const _HomeHeader(),
+                          SizedBox(
+                            height: AppResponsive.spacing(
+                              context,
+                              AppSpacing.xxxl,
+                            ),
                           ),
-                        ),
-                        SizedBox(
-                          height: AppResponsive.spacing(context, AppSpacing.lg),
-                        ),
-                        Text(
-                          AppStrings.homeSubtitle,
-                          style: AppTextStyles.titleMd.copyWith(
-                            fontSize: 18,
-                            height: 1.65,
-                            color: const Color(0xFFBACBBB),
-                            fontWeight: FontWeight.w400,
+                          RichText(
+                            text: TextSpan(
+                              style: AppTextStyles.displayLg,
+                              children: const [
+                                TextSpan(text: "What's your\n"),
+                                TextSpan(
+                                  text: 'Quest?',
+                                  style: TextStyle(color: AppColors.primary),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        SizedBox(
-                          height: AppResponsive.spacing(
-                            context,
-                            AppSpacing.xxl,
+                          SizedBox(
+                            height: AppResponsive.spacing(
+                              context,
+                              AppSpacing.lg,
+                            ),
                           ),
-                        ),
-                        TopicInputField(
-                          controller: _controller,
-                          onChanged: (String value) => _selectedTopic = value,
-                        ),
-                        SizedBox(
-                          height: AppResponsive.spacing(context, AppSpacing.xl),
-                        ),
-                        Text(
-                          AppStrings.homeTrendingTitle.toUpperCase(),
-                          style: AppTextStyles.labelMd.copyWith(
-                            letterSpacing: 1.2,
-                            color: const Color(0xFF859586),
+                          Text(
+                            AppStrings.homeSubtitle,
+                            style: AppTextStyles.titleMd.copyWith(
+                              fontSize: 18,
+                              height: 1.65,
+                              color: const Color(0xFFBACBBB),
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
-                        ),
-                        SizedBox(
-                          height: AppResponsive.spacing(context, AppSpacing.md),
-                        ),
-                        Wrap(
-                          spacing: AppSpacing.sm,
-                          runSpacing: AppSpacing.sm,
-                          children: _topics.map((String topic) {
-                            return TrendingTopicChip(
-                              label: topic,
-                              isSelected: topic == _selectedTopic,
-                              onTap: () => setState(() {
-                                _selectedTopic = topic;
-                                _controller.text = topic;
-                              }),
-                            );
-                          }).toList(),
-                        ),
-                        SizedBox(
-                          height: AppResponsive.spacing(
-                            context,
-                            AppSpacing.xxxl,
+                          SizedBox(
+                            height: AppResponsive.spacing(
+                              context,
+                              AppSpacing.xxl,
+                            ),
                           ),
-                        ),
-                        GradientButton(
-                          label: AppStrings.homeGenerateButton,
-                          subtitle: AppStrings.homeEnergyLabel,
-                          onPressed: () =>
-                              widget.onGeneratePuzzle(_controller.text.trim()),
-                        ),
-                      ],
+                          TopicInputField(
+                            controller: _controller,
+                            onChanged: (String value) => _selectedTopic = value,
+                          ),
+                          SizedBox(
+                            height: AppResponsive.spacing(
+                              context,
+                              AppSpacing.xl,
+                            ),
+                          ),
+                          Text(
+                            AppStrings.homeTrendingTitle.toUpperCase(),
+                            style: AppTextStyles.labelMd.copyWith(
+                              letterSpacing: 1.2,
+                              color: const Color(0xFF859586),
+                            ),
+                          ),
+                          SizedBox(
+                            height: AppResponsive.spacing(
+                              context,
+                              AppSpacing.md,
+                            ),
+                          ),
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.sm,
+                            children: _topics.map((String topic) {
+                              return TrendingTopicChip(
+                                label: topic,
+                                isSelected: topic == _selectedTopic,
+                                onTap: () => setState(() {
+                                  _selectedTopic = topic;
+                                  _controller.text = topic;
+                                }),
+                              );
+                            }).toList(),
+                          ),
+                          SizedBox(
+                            height: AppResponsive.spacing(
+                              context,
+                              AppSpacing.xxxl,
+                            ),
+                          ),
+                          GradientButton(
+                            label: AppStrings.homeGenerateButton,
+                            subtitle: AppStrings.homeEnergyLabel,
+                            onPressed: () => widget.onGeneratePuzzle(
+                              _controller.text.trim(),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
